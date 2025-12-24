@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Random Fox • Floof</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <h1 class="brand">Random Fox</h1>
+      <label class="theme-toggle" aria-label="Toggle dark mode">
+        <input type="checkbox" id="themeToggle" />
+        <span class="toggle">
+          <span class="sun">☀️</span>
+          <span class="moon">🌙</span>
+        </span>
+      </label>
+    </header>
+
+    <main class="app-shell">
+      <section class="fox-container">
+        <h1 class="title">Random Fox</h1>
+        <p class="subtitle">Discover adorable foxes</p>
+        
+        <div class="image-wrap">
+          <img id="foxImage" alt="Random fox" class="fox-image" />
+          <div class="skeleton" id="skeleton"></div>
+        </div>
+        
+        <div class="actions">
+          <button id="downloadBtn" class="btn" aria-label="Download fox image">Download 📥</button>
+          <button id="nextBtn" class="btn primary" aria-label="Get next fox">Next Fox 🦊</button>
+        </div>
+        
+        <p id="status" class="status" hidden></p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Powered by <a href="https://randomfox.ca/floof/" target="_blank" rel="noopener">Random Fox</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

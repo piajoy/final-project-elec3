@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Weather • OpenWeather</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<header class="header">
+			<h1 class="brand">Weather</h1>
+			<div class="actions">
+				<label class="theme-toggle" aria-label="Toggle dark mode">
+					<input type="checkbox" id="themeToggle" />
+					<span class="toggle">
+						<span class="sun">☀️</span>
+						<span class="moon">🌙</span>
+					</span>
+				</label>
+			</div>
+		</header>
+
+		<main class="app-shell">
+			<section class="search">
+				<form id="searchForm" class="search-form" autocomplete="off">
+					<input id="cityInput" class="input" type="text" placeholder="Search city (e.g., Aguilar)" aria-label="City" required />
+					<button class="btn primary" type="submit">Search</button>
+				</form>
+				<p class="hint">Metric units. Requires an OpenWeather API key.</p>
+			</section>
+
+			<section class="result" id="result" hidden>
+				<div class="card">
+					<div class="card-head">
+						<h2 id="cityName" class="city"></h2>
+						<div class="cond">
+							<img id="icon" alt="Weather icon" />
+							<span id="desc"></span>
+						</div>
+					</div>
+					<div class="stats">
+						<div class="stat">
+							<span class="label">Temp</span>
+							<span id="temp" class="value"></span>
+						</div>
+						<div class="stat">
+							<span class="label">Feels</span>
+							<span id="feels" class="value"></span>
+						</div>
+						<div class="stat">
+							<span class="label">Humidity</span>
+							<span id="humidity" class="value"></span>
+						</div>
+						<div class="stat">
+							<span class="label">Wind</span>
+							<span id="wind" class="value"></span>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section id="status" class="status" hidden></section>
+		</main>
+
+		<footer class="footer">
+			<p>Powered by <a href="https://openweathermap.org/" target="_blank" rel="noopener">OpenWeatherMap</a></p>
+		</footer>
+
+		<dialog id="apiKeyDialog" class="dialog">
+			<form method="dialog" class="dialog-inner" id="apiKeyForm">
+				<h2>OpenWeather API Key</h2>
+				<p class="muted">Your key is stored locally on this device.</p>
+				<input id="apiKeyInput" class="input" type="text" placeholder="Enter API key" aria-label="API key" required />
+				<div class="dialog-actions">
+					<button class="btn" value="cancel">Cancel</button>
+					<button class="btn primary" value="confirm">Save</button>
+				</div>
+			</form>
+		</dialog>
+
+		<script src="script.js"></script>
+	</body>
+</html>
